@@ -1,0 +1,142 @@
+{
+  "timestamp": "2026-05-15 15:53:29",
+  "config": {
+    "identity_config": {
+      "student_id": "231223782"
+    },
+    "model_config": {
+      "model": "/home/jovyan/reasoning-and-agents-shared/huggingface/models/Qwen2-1.5B-Instruct",
+      "lora_dir": "./grpo_output/grpo_saved_lora",
+      "max_seq_length": 2048,
+      "load_in_4bit": true,
+      "lora_r": 32,
+      "lora_alpha": 32,
+      "lora_dropout": 0,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "dataset_config": {
+      "train_size": 7473,
+      "eval_size": 1319
+    },
+    "grpo_config": {
+      "seed": 3407,
+      "report_to": "none",
+      "output_dir": "./grpo_output/checkpoints",
+      "per_device_train_batch_size": 6,
+      "gradient_accumulation_steps": 4,
+      "num_generations": 6,
+      "max_prompt_length": 512,
+      "max_completion_length": 1024,
+      "num_train_epochs": 1.5,
+      "learning_rate": 5e-05,
+      "warmup_ratio": 0.1,
+      "logging_steps": 10,
+      "bf16": true
+    },
+    "eval_config": {
+      "num_rounds": 5,
+      "seed": 3407,
+      "eval_model": "both",
+      "eval_target": "lora"
+    },
+    "sampling_params": {
+      "temperature": 0.7,
+      "max_tokens": 1024,
+      "n": 5
+    }
+  },
+  "results": {
+    "summary": {
+      "solve_rate": {
+        "mean": 0.6776,
+        "std_dev": 0.0052,
+        "min": 0.6725,
+        "max": 0.6854,
+        "per_round": [
+          0.674,
+          0.674,
+          0.6854,
+          0.6725,
+          0.6823
+        ]
+      },
+      "format_rate": {
+        "mean": 1.0,
+        "std_dev": 0.0,
+        "per_round": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "avg_thinking_tokens": {
+        "mean": 140.6,
+        "std_dev": 0.6,
+        "per_round": [
+          140.2,
+          141.0,
+          139.6,
+          141.4,
+          141.0
+        ]
+      }
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "eval_size": 1319,
+        "correct": 889,
+        "solve_rate": 0.674,
+        "format_rate": 1.0,
+        "avg_thinking_tokens": 140.2,
+        "elapsed_seconds": 5338.5
+      },
+      {
+        "round": 2,
+        "eval_size": 1319,
+        "correct": 889,
+        "solve_rate": 0.674,
+        "format_rate": 1.0,
+        "avg_thinking_tokens": 141.0,
+        "elapsed_seconds": 8626.6
+      },
+      {
+        "round": 3,
+        "eval_size": 1319,
+        "correct": 904,
+        "solve_rate": 0.6854,
+        "format_rate": 1.0,
+        "avg_thinking_tokens": 139.6,
+        "elapsed_seconds": 10820.7
+      },
+      {
+        "round": 4,
+        "eval_size": 1319,
+        "correct": 887,
+        "solve_rate": 0.6725,
+        "format_rate": 1.0,
+        "avg_thinking_tokens": 141.4,
+        "elapsed_seconds": 12109.5
+      },
+      {
+        "round": 5,
+        "eval_size": 1319,
+        "correct": 900,
+        "solve_rate": 0.6823,
+        "format_rate": 1.0,
+        "avg_thinking_tokens": 141.0,
+        "elapsed_seconds": 11116.5
+      }
+    ]
+  }
+}
