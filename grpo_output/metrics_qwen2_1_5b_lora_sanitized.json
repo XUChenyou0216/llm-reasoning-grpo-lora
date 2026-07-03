@@ -1,58 +1,9 @@
 {
-  "timestamp": "2026-05-15 15:53:29",
-  "config": {
-    "identity_config": {
-      "student_id": "231223782"
-    },
-    "model_config": {
-      "model": "/home/jovyan/reasoning-and-agents-shared/huggingface/models/Qwen2-1.5B-Instruct",
-      "lora_dir": "./grpo_output/grpo_saved_lora",
-      "max_seq_length": 2048,
-      "load_in_4bit": true,
-      "lora_r": 32,
-      "lora_alpha": 32,
-      "lora_dropout": 0,
-      "target_modules": [
-        "q_proj",
-        "k_proj",
-        "v_proj",
-        "o_proj",
-        "gate_proj",
-        "up_proj",
-        "down_proj"
-      ]
-    },
-    "dataset_config": {
-      "train_size": 7473,
-      "eval_size": 1319
-    },
-    "grpo_config": {
-      "seed": 3407,
-      "report_to": "none",
-      "output_dir": "./grpo_output/checkpoints",
-      "per_device_train_batch_size": 6,
-      "gradient_accumulation_steps": 4,
-      "num_generations": 6,
-      "max_prompt_length": 512,
-      "max_completion_length": 1024,
-      "num_train_epochs": 1.5,
-      "learning_rate": 5e-05,
-      "warmup_ratio": 0.1,
-      "logging_steps": 10,
-      "bf16": true
-    },
-    "eval_config": {
-      "num_rounds": 5,
-      "seed": 3407,
-      "eval_model": "both",
-      "eval_target": "lora"
-    },
-    "sampling_params": {
-      "temperature": 0.7,
-      "max_tokens": 1024,
-      "n": 5
-    }
-  },
+  "model": "lora",
+  "base_model": "Qwen2-1.5B-Instruct",
+  "adapter": "grpo_saved_lora",
+  "dataset": "GSM8K test split",
+  "num_rounds": 5,
   "results": {
     "summary": {
       "solve_rate": {

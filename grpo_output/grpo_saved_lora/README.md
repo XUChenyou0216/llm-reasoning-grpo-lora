@@ -1,9 +1,9 @@
 ---
-base_model: /home/jovyan/reasoning-and-agents-shared/huggingface/models/Qwen2-1.5B-Instruct
+base_model: Qwen2-1.5B-Instruct
 library_name: peft
 pipeline_tag: text-generation
 tags:
-- base_model:adapter:/home/jovyan/reasoning-and-agents-shared/huggingface/models/Qwen2-1.5B-Instruct
+- base_model:adapter:Qwen2-1.5B-Instruct
 - grpo
 - lora
 - transformers

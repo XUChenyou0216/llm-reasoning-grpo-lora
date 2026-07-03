@@ -13,3 +13,10 @@ Qwen2-1.5B-Instruct/
 
 # Accidental Windows environment expansion artifact
 %SystemDrive%/
+
+# Generated submission packages
+llm-reasoning-grpo-lora-demo-submission*/
+llm-reasoning-grpo-lora-demo-submission*.zip
+
+# Raw unsanitized metric exports
+grpo_output/metrics_-home-*
