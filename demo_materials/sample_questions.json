@@ -1,0 +1,21 @@
+[
+  {
+    "id": "demo_001",
+    "question": "Janet's ducks lay 16 eggs per day. She eats three for breakfast and uses four for muffins. She sells the rest for $2 each. How many dollars does she make each day?",
+    "expected_answer": "18",
+    "source": "GSM8K-style public example"
+  },
+  {
+    "id": "demo_002",
+    "question": "A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take?",
+    "expected_answer": "3",
+    "source": "GSM8K-style public example"
+  },
+  {
+    "id": "demo_003",
+    "question": "James runs 3 sprints, 3 times a week. Each sprint is 60 meters. How many meters does he run in a week?",
+    "expected_answer": "540",
+    "source": "GSM8K-style public example"
+  }
+]
+
