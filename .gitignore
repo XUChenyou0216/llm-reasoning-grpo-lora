@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+server.out.log
+server.err.log
+
+# Local model archives and split downloads
+*.tar
+*.tar.gz
+*.tar.gz.part_*
+
+# Keep the downloaded base model local; README explains how to provide it.
+Qwen2-1.5B-Instruct/
+
+# Accidental Windows environment expansion artifact
+%SystemDrive%/

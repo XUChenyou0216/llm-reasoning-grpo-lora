@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qwen GRPO LoRA Math Web</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="main">
+        <header class="header">
+          <div>
+            <p>Qwen2-1.5B-Instruct + GRPO LoRA</p>
+            <h1>数学推理 Web</h1>
+          </div>
+          <span id="status" class="status">检测中</span>
+        </header>
+
+        <section class="input-panel">
+          <label for="question">输入数学题</label>
+          <textarea id="question" rows="8">Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?</textarea>
+          <div class="toolbar">
+            <label class="range">
+              temperature
+              <input id="temperature" type="range" min="0" max="1.2" step="0.1" value="0.7" />
+              <b id="tempValue">0.7</b>
+            </label>
+            <label>
+              max tokens
+              <input id="maxTokens" type="number" min="64" max="2048" value="768" />
+            </label>
+            <button id="submit" type="button">生成</button>
+          </div>
+        </section>
+
+        <section class="result-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <h2>思考过程</h2>
+              <span id="format" class="pill">等待</span>
+            </div>
+            <pre id="reasoning">这里会显示模型输出的 reasoning。</pre>
+          </article>
+          <article class="panel answer-panel">
+            <h2>最终答案</h2>
+            <div id="answer" class="answer">--</div>
+            <p id="note" class="note">后端状态读取中。</p>
+          </article>
+        </section>
+      </section>
+
+      <aside class="sidebar">
+        <section class="side-panel">
+          <h2>训练效果</h2>
+          <div id="metrics" class="metrics"></div>
+        </section>
+        <section class="side-panel">
+          <h2>示例题</h2>
+          <div id="examples" class="examples"></div>
+        </section>
+        <section class="side-panel">
+          <h2>运行信息</h2>
+          <p id="runtime" class="runtime">读取中。</p>
+        </section>
+      </aside>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
